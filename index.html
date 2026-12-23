@@ -2,10 +2,20 @@
 <html lang="tr">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#0d1b2a" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/png" href="icons/icon-192.png" />
+  <link rel="apple-touch-icon" href="icons/icon-192.png" />
   <title>Pixel Climb v3.1 — Gelişmiş Arcade Parkur</title>
-  <link rel="stylesheet" href="css/style.css" />
-  <link rel="stylesheet" href="css/responsive.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Inter:wght@500;700&display=swap" />
+  <link rel="stylesheet" href="css/style.css?v=3.3" />
+  <link rel="stylesheet" href="css/responsive.css?v=3.3" />
 </head>
 <body>
   <div id="arcade-app">
@@ -46,7 +56,7 @@
         </div>
 
         <!-- Ana Menü Ekranı -->
-        <div id="screen-menu" class="overlay-screen">
+        <div id="screen-menu" class="overlay-screen hidden">
           <div class="studio-badge">GH STUDIO PRESENTS</div>
           <h2 class="game-logo">PIXEL CLIMB</h2>
           <div class="version-pill">COYOTE TIME • ÇİFT ZIPLAMA • FEVER 3X • 5 BİYOM BOSS</div>
@@ -117,6 +127,7 @@
             </div>
             <div class="howto-list">
               <div><strong>🎮 Hareket &amp; Çift Zıplama:</strong> <code>A / D</code> veya <code>◀ / ▶</code> ile sağa/sola git, <code>Space / W / ▲</code> ile zıpla ve havada ikinci kez zıpla.</div>
+              <div><strong>📱 Dokunmatik Kaydırma:</strong> Telefonda ekranda parmağını <strong>sağa/sola kaydırarak</strong> hareket et, <strong>yukarı kaydırarak</strong> zıpla ve çift zıpla.</div>
               <div><strong>🔥 Kombo &amp; Alev Modu (Fever 3x):</strong> Duraksamadan 10 platform çıkarsan <strong>3x Alev Modu</strong> aktif olur, müzik hızlanır ve puanlar üçe katlanır.</div>
               <div><strong>📦 Sandıklar &amp; Güçlendiriciler:</strong> Ahşap sandıkları kırıp altın topla; <strong>Jetpack</strong>, <strong>Kalkan</strong>, <strong>Mıknatıs</strong> ve <strong>Süper Yay</strong> ile hızla yüksel.</div>
               <div><strong>👾 Düşmanlar:</strong> Kuş, slime ve yarasaların üstüne zıplayarak yen; dikenli düşmanlardan kaçın (Jetpack ile geçebilirsin).</div>
@@ -199,19 +210,26 @@
     </main>
   </div>
 
-  <script src="js/config.js"></script>
-  <script src="js/cosmetics.js"></script>
-  <script src="js/storage.js"></script>
-  <script src="js/audio.js"></script>
-  <script src="js/icons.js"></script>
-  <script src="js/particles.js"></script>
-  <script src="js/shop.js"></script>
-  <script src="js/collectibles.js"></script>
-  <script src="js/platforms.js"></script>
-  <script src="js/enemies.js"></script>
-  <script src="js/player.js"></script>
-  <script src="js/world.js"></script>
-  <script src="js/game.js"></script>
-  <script src="js/main.js"></script>
+  <script src="js/config.js?v=3.3"></script>
+  <script src="js/cosmetics.js?v=3.3"></script>
+  <script src="js/storage.js?v=3.3"></script>
+  <script src="js/audio.js?v=3.3"></script>
+  <script src="js/icons.js?v=3.3"></script>
+  <script src="js/particles.js?v=3.3"></script>
+  <script src="js/shop.js?v=3.3"></script>
+  <script src="js/collectibles.js?v=3.3"></script>
+  <script src="js/platforms.js?v=3.3"></script>
+  <script src="js/enemies.js?v=3.3"></script>
+  <script src="js/player.js?v=3.3"></script>
+  <script src="js/world.js?v=3.3"></script>
+  <script src="js/game.js?v=3.3"></script>
+  <script src="js/main.js?v=3.3"></script>
+  <script>
+    if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.protocol === 'http:')) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
+    }
+  </script>
 </body>
 </html>

@@ -1,94 +1,27 @@
-# Pixel Climb v3.1 — Saf Arcade Parkur
+# Pixel Climb v2.0 — Vibe Coding Edition
 
 Harici hiçbir görsel (`.png`, `.jpg`) veya ses (`.mp3`, `.wav`) dosyası kullanılmadan, %100 **HTML5 2D Canvas**, **Web Audio API** ve modüler **Vanilla JavaScript** ile geliştirilmiş dikey arcade parkur oyunu.
 
-> 🎮 **Canlı Oyna:** [https://gorkemhc.github.io/pixel-climb/](https://www.google.com/search?q=https://gorkemhc.github.io/pixel-climb/)
-> 📦 **Kaynak Kod:** [https://github.com/gorkemhc/pixel-climb](https://github.com/gorkemhc/pixel-climb)
+## v2.0 İle Eklenen Grafiksel ve Mekaniksel Geliştirmeler
 
----
+### 1. Grafiksel Geliştirmeler ("Game Feel" & Görsel Cilalama)
+- **3 Katmanlı Prosedürel Parallax (`js/world.js`):** Kamera yüksekliğine (`camY`) bağlı olarak `0.15x`, `0.35x` ve `0.60x` hızlarında akan uzak dağlar, biyom silüetleri (çam ağaçları, antik sütunlar, halkalı gezegen) ve ön plan atmosfer parçacıkları (ateşböcekleri, rüzgar çizgileri, kar taneleri).
+- **Prosedürel İkincil Animasyonlar (`js/player.js`):** Yatay hıza (`vx`) duyarlı gövde eğilmesi (`ctx.rotate`), 5 boğumlu dalgalanan prosedürel atkı/pelerin (Verlet zinciri) ve bakış yönüne duyarlı gözler.
+- **Hayalet İzi / Afterimage (`js/particles.js`):** Çift zıplama, yay sıçraması, Air Dash, Ground Pound ve Fever Mode sırasında karakterin son pozisyonlarını azalan opaklıkla bırakan iz sistemi.
+- **Hit-Stop & Mikro Kamera Sarsıntısı (`js/game.js`):** Sandık kırıldığında, düşman ezildiğinde veya Ground Pound ile yere çarpıldığında 3 karelik anlık vuruş donması (`hitStopTimer`) ve sönümlü ekran sarsıntısı (`shakeIntensity`).
+- **Retro CRT & Scanline Katmanı (`css/style.css`):** Ayarlardan açılıp kapatılabilen tarama çizgisi, köşe karartması (vignette) ve hasar anında kırmızı kenar parlaması.
 
-## Kontroller
-
-| Eylem | Bilgisayar (PC) | Mobil (Dokunmatik) |
-| :--- | :--- | :--- |
-| Sola / Sağa Hareket | `A / D` veya `◀ / ▶` | Ekran altı `◀ / ▶` tuşları |
-| Zıpla / Çift Zıplama | `Space`, `W` veya `▲` | Ekran altı `▲` tuşu |
-| Duraklat | `P` veya `ESC` | Üst bar **Duraklat** |
-| Sesi Aç / Kapat | `M` | Üst bar **Ses** |
-| Hızlı Yeniden Başlat | `R` *(Oyun Bitti ekranında)* | **Tekrar Oyna** butonu |
-
-> Dokunmatik yön ve zıplama tuşları yalnızca gerçek mobil/dokunmatik cihazlarda otomatik olarak görünür; Ayarlar menüsünden istenirse her zaman açılıp kapatılabilir.
-
----
-
-## Öne Çıkan Özellikler (v3.1)
-
-### Görsel Atmosfer ve Game Feel
-- **Çok Katmanlı Prosedürel Parallax (`js/world.js`):** Alt ufka sabitlenmiş iki derinlik katmanlı dağ silüetleri, zirve ışıkları, sis tabakası, yuvarlatılmış bulutlar, **aurora ışıkları** (Orman & Kar Zirvesi), **nebula** ve **kayan yıldızlar** (Harabeler & Uzay), parlama halkalı ateşböcekleri ve dengeli hilal ay / halkalı gezegen yerleşimi.
-- **Prosedürel İkincil Animasyonlar (`js/player.js`):** Yatay hıza duyarlı gövde eğilmesi, squash & stretch esnemesi, 5 boğumlu dalgalanan atkı/pelerin ve bakış yönüne göre hareket eden gözler.
-- **Hayalet İzi & Şok Dalgaları (`js/particles.js`):** Çift zıplama, yay sıçraması, jetpack ve Fever Mode sırasında karakter izleri; sandık ve düşman kırılmalarında halka şok dalgaları.
-- **Hit-Stop & Ekran Sarsıntısı (`js/game.js`):** Vuruş ve kırılma anlarında kısa donma karesi ve Ayarlardan kapatılabilen sönümlü ekran sarsıntısı.
-- **Büyük 16:9 Arayüz & CRT Filtresi (`css/style.css`):** Ekran boyutuna duyarlı geniş tuval, **Tam Ekran** modu, açılıp kapatılabilen retro CRT tarama çizgisi ve hasar/Fever çerçeve parlamaları.
-
-### Oynanış ve Mekanikler
-- **Sade ve Akıcı Parkur (`js/player.js`):** 7 kare **Coyote Time**, 7 kare **Jump Buffering** ve çift zıplama.
-- **7 Platform Türü (`js/platforms.js`):** Normal, Hareketli, Kırılan, Buz, Yaylı, yatay itmeli **Konveyör Bant** ve periyodik görünür/kaybolur **Faz Platformu**.
-- **5 Biyom & İlerleme Takibi (`js/config.js`, `js/game.js`):**
-  - **Orman (0 – 500m):** Standart yerçekimi ve ateşböcekleri.
-  - **Dağlar (500 – 1000m):** Oyuncuyu yatay savuran periyodik rüzgar akımları.
-  - **Kar Zirvesi (1000 – 1500m):** Kaygan buz platformlar ve düşen buz sarkıtları.
-  - **Antik Harabeler (1500 – 2000m):** Faz platformları ve yukarı ışınlayan antik portallar.
-  - **Gökyüzü & Uzay (2000m+):** Düşük yerçekimi (`0.68x`) ve konveyör platformlar.
-- **Düşmanlar & 500m Biyom Muhafızı Boss (`js/enemies.js`):** Mor Kuş, Yeşil Slime, oyuncuya kilitlenen Atılgan Yarasa, zıplayarak kaçınılan Dikenli Kabuklu ve her 500m'de güçlenerek gelen, atış öncesi sarı uyarıyla haber veren **Biyom Muhafızı Boss** (yenildiğinde ekstra altın + ücretsiz kalkan verir).
-- **Kombo Barı & 3x Fever Mode:** Kesintisiz 10 platform çıkıldığında aktif olur; puanlar üçe katlanır, çerçeve parlar ve müzik hızlanır.
-- **Rekor Çizgisi & Güçlendirici Barları:** Oyun içinde önceki rekorunu gösteren altın **REKOR** çizgisi, biyom ilerleme çubuğu ve aktif **Jetpack / Mıknatıs** süre göstergeleri.
-- **Kahraman Mağazası & Canlı Önizleme (`js/cosmetics.js`, `js/shop.js`):** Kuşanılan ekipmanları anlık gösteren önizleme penceresi ve oynanışı etkileyen pasif yetenekler (ekstra zıplama, yay gücü, rüzgar direnci, buz tutuşu, altın mıknatıs menzili vb.).
-- **Dinamik Web Audio Motoru (`js/audio.js`):** Komboyla yükselen ses perdeleri, biyoma göre değişen melodi ve bas katmanı.
-
----
-
-## Proje Yapısı
-
-```text
-pixel-climb/
-├── index.html
-├── css/
-│   ├── style.css
-│   └── responsive.css
-├── js/
-│   ├── config.js        # Oyun sabitleri ve biyom tanımları
-│   ├── cosmetics.js     # Mağaza eşyaları ve pasif yetenekler
-│   ├── storage.js       # Güvenli localStorage kayıt yönetimi
-│   ├── audio.js         # Prosedürel Web Audio sentezleyici
-│   ├── icons.js         # Piksel ikon çizici
-│   ├── particles.js     # Parçacık, iz, şok dalgası ve uçan metin
-│   ├── shop.js          # Mağaza arayüzü ve canlı önizleme
-│   ├── collectibles.js  # Altın, mücevher, güçlendirici, sandık ve portal
-│   ├── platforms.js     # 7 platform türü
-│   ├── enemies.js       # Düşmanlar ve Biyom Muhafızı Boss
-│   ├── player.js        # Oyuncu fiziği ve çizimi
-│   ├── world.js         # Parallax arka plan ve rekor çizgisi
-│   ├── game.js          # Ana oyun döngüsü, çarpışma ve HUD
-│   └── main.js          # Başlatma noktası
-├── tests/
-│   └── smoke-test.js    # Fizik, biyom, boss ve simülasyon testi
-└── README.md
-```
-
----
-
-## Yerel Çalıştırma ve Test
-
-Oyunu çalıştırmak için `index.html` dosyasını herhangi bir modern tarayıcıda açabilir veya yerel bir sunucu başlatabilirsin.
-
-Temel doğrulama testini çalıştırmak için:
-
-```bash
-node tests/smoke-test.js
-```
-
-## GitHub Pages İle Yayınlama
-
-1. GitHub reposunda **Settings → Pages** bölümüne gir.
-2. **Source** olarak `Deploy from a branch`, dal olarak `main` ve klasör olarak `/ (root)` seç.
-3. **Save** dedikten birkaç dakika sonra oyun [https://gorkemhc.github.io/pixel-climb/](https://www.google.com/search?q=https://gorkemhc.github.io/pixel-climb/) adresinde yayında olur.
+### 2. Mekaniksel Geliştirmeler (Parkur Derinliği)
+- **Coyote Time (6 Frame) & Jump Buffering (6 Frame) (`js/player.js`):** Platform kenarından düştükten hemen sonra veya yere değmeden saliseler önce basılan zıplamaları affeden akıcı kontrol sistemi.
+- **Air Dash (`Shift / K / X`) & Ground Pound (`S / Aşağı Ok`) (`js/player.js`):** Havada yerçekimini sıfırlayarak yatay atılma ve hızla aşağı dalış yaparak sandıkları/dikenli düşmanları kırma mekaniği.
+- **7 Platform Türü (`js/platforms.js`):** Normal, Hareketli, Kırılan, Buz ve Yaylı platformlara ek olarak oyuncuyu yatay iten **Konveyör Bant (`PLAT_CONVEYOR`)** ve periyodik olarak görünmez olan **Faz / Hayalet Platform (`PLAT_PHASE`)**.
+- **5 Canlı Biyom & Çevresel Doğa Olayları (`js/config.js`, `js/world.js`):**
+  - **Orman (0 - 500m):** Standart yerçekimi ve ateşböcekleri.
+  - **Dağlar (500 - 1000m):** Oyuncuyu yatay savuran periyodik rüzgar akımları.
+  - **Kar Zirvesi (1000 - 1500m):** Kaygan buz platformlar ve yukarıdan düşen buz sarkıtları.
+  - **Antik Harabeler (1500 - 2000m):** Faz platformları, neon parlama ve oyuncuyu yukarı ışınlayan **Antik Portallar**.
+  - **Gökyüzü & Uzay (2000m+):** Düşük yerçekimi (`0.68x`) ve konveyör asteroitler.
+- **Yeni Düşmanlar ve 500m Biyom Muhafızı Mini-Boss (`js/enemies.js`):** Mor Kuş ve Yeşil Slime'a ek olarak oyuncuya kilitlenen **Atılgan Yarasa**, sadece Ground Pound/Dash ile kırılabilen **Dikenli Kabuklu** ve her 500 metrede bir beliren 3 can barlı **Biyom Muhafızı Mini-Boss**.
+- **Kombo Zamanlayıcı Barı & 3x Fever Mode (`js/game.js`):** Kesintisiz 10 platform çıkıldığında aktif olan Alev Modu.
+- **RPG-Lite Pasif Yetenekli Mağaza (`js/cosmetics.js`, `js/shop.js`):** Her şapka, kıyafet ve ayakkabıya özel pasif oynanış avantajları.
+- **Dinamik Web Audio Sentezleyici (`js/audio.js`):** Kombo yükseldikçe incelen ses perdesi (rising pitch) ve biyoma göre değişen arka plan müziği.

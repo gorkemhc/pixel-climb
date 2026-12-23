@@ -1176,5 +1176,85 @@ class GameEngine {
         }
       });
     }
+
+    // Dokunmatik kaydırma kontrolleri (Sağa/Sola sürükle = hareket, Yukarı kaydır = zıpla)
+    let activeTouchId = null;
+    let swipeAnchorX = 0;
+    let swipeLastJumpY = 0;
+    let swipeLastJumpTime = 0;
+    const deadzoneX = 12;
+    const maxAnchorLag = 42;
+    const swipeUpThreshold = 26;
+    const swipeJumpCooldownMs = 170;
+
+    const resetTouchGesture = () => {
+      activeTouchId = null;
+      this.keys.left = false;
+      this.keys.right = false;
+    };
+
+    const findActiveTouch = (touchList) => {
+      for (let i = 0; i < touchList.length; i++) {
+        if (touchList[i].identifier === activeTouchId) return touchList[i];
+      }
+      return null;
+    };
+
+    if (this.canvas && typeof this.canvas.addEventListener === 'function') {
+    this.canvas.addEventListener('touchstart', (ev) => {
+      if (this.state !== 'PLAYING') return;
+      ev.preventDefault();
+      if (activeTouchId !== null) return;
+      const t = ev.changedTouches[0];
+      if (!t) return;
+      activeTouchId = t.identifier;
+      swipeAnchorX = t.clientX;
+      swipeLastJumpY = t.clientY;
+    }, { passive: false });
+
+    this.canvas.addEventListener('touchmove', (ev) => {
+      if (this.state !== 'PLAYING' || activeTouchId === null) return;
+      ev.preventDefault();
+      const t = findActiveTouch(ev.touches);
+      if (!t) return;
+
+      const dx = t.clientX - swipeAnchorX;
+      if (dx < -deadzoneX) {
+        this.keys.left = true;
+        this.keys.right = false;
+        if (dx < -maxAnchorLag) swipeAnchorX = t.clientX + maxAnchorLag;
+      } else if (dx > deadzoneX) {
+        this.keys.right = true;
+        this.keys.left = false;
+        if (dx > maxAnchorLag) swipeAnchorX = t.clientX - maxAnchorLag;
+      } else {
+        this.keys.left = false;
+        this.keys.right = false;
+      }
+
+      const dy = t.clientY - swipeLastJumpY;
+      const now = performance.now();
+      if (dy < -swipeUpThreshold && now - swipeLastJumpTime > swipeJumpCooldownMs) {
+        if (!this.player.jump(false, this)) {
+          this.player.requestJump();
+        }
+        swipeLastJumpY = t.clientY;
+        swipeLastJumpTime = now;
+      } else if (dy > 14) {
+        // Parmağı biraz aşağı indirince yeni yukarı kaydırma (çift zıplama) anında hazır olur
+        swipeLastJumpY = t.clientY;
+      }
+    }, { passive: false });
+
+    this.canvas.addEventListener('touchend', (ev) => {
+      if (activeTouchId === null) return;
+      if (findActiveTouch(ev.changedTouches)) resetTouchGesture();
+    }, { passive: true });
+
+    this.canvas.addEventListener('touchcancel', (ev) => {
+      if (activeTouchId === null) return;
+      if (findActiveTouch(ev.changedTouches)) resetTouchGesture();
+    }, { passive: true });
+    }
   }
 }

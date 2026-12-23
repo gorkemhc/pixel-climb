@@ -21,6 +21,8 @@ window.addEventListener('DOMContentLoaded', () => {
       Sfx.init();
       Sfx.button();
       splash.classList.add('hidden');
+      const menu = document.getElementById('screen-menu');
+      if (menu) menu.classList.remove('hidden');
       Sfx.startMusic('menu');
     });
   }
