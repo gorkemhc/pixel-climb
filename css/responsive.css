@@ -1,0 +1,58 @@
+/* css/responsive.css — Mobil, Tablet ve Sadece Dokunmatik Cihazlarda Ok Tuşları */
+@media (hover: none) and (pointer: coarse) {
+  #touch-controls {
+    display: flex;
+    bottom: max(12px, env(safe-area-inset-bottom));
+    left: max(12px, env(safe-area-inset-left));
+    right: max(12px, env(safe-area-inset-right));
+  }
+  .touch-btn {
+    width: 56px;
+    height: 52px;
+    font-size: 11px;
+    touch-action: manipulation;
+  }
+  .touch-btn.touch-wide {
+    width: 70px;
+    font-size: 9px;
+  }
+}
+
+@media (max-width: 920px) {
+  #arcade-app {
+    padding: 6px 8px;
+    gap: 6px;
+  }
+  .site-header {
+    padding: 6px 10px;
+    justify-content: center;
+  }
+  .brand-title {
+    font-size: 9px;
+  }
+  .hud-mini-btn {
+    font-size: 8px;
+    padding: 5px 8px;
+  }
+  .game-logo {
+    font-size: 20px;
+  }
+  .arcade-btn {
+    font-size: 9px;
+    padding: 10px 14px;
+  }
+  .stat-badge {
+    font-size: 8px;
+    padding: 6px 8px;
+  }
+  .modal-card {
+    padding: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    animation: none !important;
+  }
+}

@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pixel Climb v3.1 — Gelişmiş Arcade Parkur</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+  <div id="arcade-app">
+    <header class="site-header">
+      <div class="brand-title">GH STUDIO // PIXEL CLIMB v3.1</div>
+      <div class="header-controls">
+        <button type="button" id="btn-mute-hud" class="hud-mini-btn">SES: AÇIK</button>
+        <button type="button" id="btn-fullscreen-hud" class="hud-mini-btn">TAM EKRAN</button>
+        <button type="button" id="btn-pause-hud" class="hud-mini-btn">DURAKLAT (P)</button>
+      </div>
+    </header>
+
+    <main class="game-layout">
+      <div id="game-wrapper">
+        <canvas id="gameCanvas" width="896" height="504"></canvas>
+        <div id="crt-overlay"></div>
+
+        <!-- Mobil / Dokunmatik Kontroller (Sadece mobilde görünür) -->
+        <div id="touch-controls">
+          <div class="touch-group">
+            <button type="button" id="btn-left" class="touch-btn" aria-label="Sola Git">◀</button>
+            <button type="button" id="btn-right" class="touch-btn" aria-label="Sağa Git">▶</button>
+          </div>
+          <div class="touch-group">
+            <button type="button" id="btn-jump" class="touch-btn" aria-label="Zıpla">▲</button>
+          </div>
+        </div>
+
+        <!-- Açılış Katmanı (Web Audio kilidini açmak için) -->
+        <div id="splash-overlay" class="overlay-screen">
+          <div class="studio-badge">GH STUDIO PRESENTS</div>
+          <h1 class="game-logo">PIXEL CLIMB</h1>
+          <div class="version-pill">VIBE CODING EDITION v3.1 — SAF ARCADE PARKUR</div>
+          <p class="splash-hint">
+            Ses ve sentezleyici motorunu başlatmak için ekrana tıkla
+          </p>
+          <button type="button" id="btn-splash-start" class="arcade-btn primary">BAŞLATMAK İÇİN TIKLA</button>
+        </div>
+
+        <!-- Ana Menü Ekranı -->
+        <div id="screen-menu" class="overlay-screen">
+          <div class="studio-badge">GH STUDIO PRESENTS</div>
+          <h2 class="game-logo">PIXEL CLIMB</h2>
+          <div class="version-pill">COYOTE TIME • ÇİFT ZIPLAMA • FEVER 3X • 5 BİYOM BOSS</div>
+
+          <div class="stats-row">
+            <div class="stat-badge">
+              <span data-pixel-icon="trophy" data-icon-color="#ffd700"></span>
+              <span>SKOR: <strong id="menu-best-score">0</strong></span>
+            </div>
+            <div class="stat-badge">
+              <span data-pixel-icon="star" data-icon-color="#80ffdb"></span>
+              <span>REKOR: <strong id="menu-best-height">0m</strong></span>
+            </div>
+            <div class="stat-badge">
+              <span data-pixel-icon="coin" data-icon-color="#ffd700"></span>
+              <span>ALTIN: <strong id="menu-coins">0</strong></span>
+            </div>
+            <div class="stat-badge">
+              <span data-pixel-icon="crown" data-icon-color="#ea80fc"></span>
+              <span>BOSS: <strong id="menu-bosses">0</strong></span>
+            </div>
+          </div>
+
+          <div class="menu-buttons">
+            <button type="button" id="btn-play" class="arcade-btn primary">OYNA</button>
+            <button type="button" id="btn-shop" class="arcade-btn accent">KAHRAMAN MAĞAZASI</button>
+            <button type="button" id="btn-howto" class="arcade-btn">NASIL OYNANIR</button>
+            <button type="button" id="btn-settings" class="arcade-btn">AYARLAR</button>
+          </div>
+        </div>
+
+        <!-- Kahraman Mağazası Modalı -->
+        <div id="screen-shop" class="overlay-screen hidden">
+          <div class="modal-card">
+            <div class="modal-header">
+              <div class="modal-title">KAHRAMAN MAĞAZASI</div>
+              <div class="stat-badge">
+                <span data-pixel-icon="coin" data-icon-color="#ffd700"></span>
+                <span id="shop-coins-value">0</span>
+              </div>
+              <button type="button" id="btn-close-shop" class="hud-mini-btn">KAPAT</button>
+            </div>
+
+            <div class="shop-top-row">
+              <div class="shop-preview-box">
+                <canvas id="shop-preview-canvas" width="90" height="90"></canvas>
+                <span class="shop-preview-label">ÖNİZLEME</span>
+              </div>
+              <div class="shop-tabs">
+                <button type="button" class="shop-tab-btn active" data-shop-slot="hat">Şapkalar</button>
+                <button type="button" class="shop-tab-btn" data-shop-slot="top">Üst Kıyafet</button>
+                <button type="button" class="shop-tab-btn" data-shop-slot="bottom">Alt Kıyafet</button>
+                <button type="button" class="shop-tab-btn" data-shop-slot="shoes">Ayakkabılar</button>
+              </div>
+            </div>
+
+            <div id="shop-message" class="shop-message"></div>
+            <div id="shop-grid" class="shop-grid"></div>
+          </div>
+        </div>
+
+        <!-- Nasıl Oynanır Modalı -->
+        <div id="howto-modal" class="overlay-screen hidden">
+          <div class="modal-card">
+            <div class="modal-header">
+              <div class="modal-title">NASIL OYNANIR</div>
+              <button type="button" id="btn-close-howto" class="hud-mini-btn">KAPAT</button>
+            </div>
+            <div class="howto-list">
+              <div><strong>🎮 Hareket &amp; Çift Zıplama:</strong> <code>A / D</code> veya <code>◀ / ▶</code> ile sağa/sola git, <code>Space / W / ▲</code> ile zıpla ve havada ikinci kez zıpla.</div>
+              <div><strong>🔥 Kombo &amp; Alev Modu (Fever 3x):</strong> Duraksamadan 10 platform çıkarsan <strong>3x Alev Modu</strong> aktif olur, müzik hızlanır ve puanlar üçe katlanır.</div>
+              <div><strong>📦 Sandıklar &amp; Güçlendiriciler:</strong> Ahşap sandıkları kırıp altın topla; <strong>Jetpack</strong>, <strong>Kalkan</strong>, <strong>Mıknatıs</strong> ve <strong>Süper Yay</strong> ile hızla yüksel.</div>
+              <div><strong>👾 Düşmanlar:</strong> Kuş, slime ve yarasaların üstüne zıplayarak yen; dikenli düşmanlardan kaçın (Jetpack ile geçebilirsin).</div>
+              <div><strong>🌍 5 Biyom &amp; Muhafız Boss:</strong> Orman (0m), Dağlar (500m), Kar Zirvesi (1000m), Antik Harabeler (1500m) ve Uzay (2000m+). Her 500m'de <strong>Biyom Muhafızı Boss</strong> belirir!</div>
+              <div><strong>⌨️ Kısayollar:</strong> <code>P / ESC</code> duraklat, <code>M</code> sessize al, <code>R</code> oyun bitti ekranında hızlı yeniden başlat.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Ayarlar Modalı -->
+        <div id="settings-modal" class="overlay-screen hidden">
+          <div class="modal-card" style="max-width: 500px;">
+            <div class="modal-header">
+              <div class="modal-title">OYUN VE GÖRSEL AYARLAR</div>
+              <button type="button" id="btn-close-settings" class="hud-mini-btn">KAPAT</button>
+            </div>
+            <div class="settings-row">
+              <label for="setting-music">Müzik Seviyesi</label>
+              <input id="setting-music" type="range" min="0" max="100" value="60" />
+            </div>
+            <div class="settings-row">
+              <label for="setting-sfx">Ses Efektleri (SFX)</label>
+              <input id="setting-sfx" type="range" min="0" max="100" value="80" />
+            </div>
+            <div class="settings-row">
+              <label for="setting-crt">Retro CRT &amp; Scanline Filtresi</label>
+              <input id="setting-crt" type="checkbox" checked />
+            </div>
+            <div class="settings-row">
+              <label for="setting-shake">Ekran Sarsıntısı (Screen Shake)</label>
+              <input id="setting-shake" type="checkbox" checked />
+            </div>
+            <div class="settings-row">
+              <label for="setting-touch">Dokunmatik Tuşlar</label>
+              <select id="setting-touch" class="settings-select">
+                <option value="auto">Sadece Mobil</option>
+                <option value="on">Her Zaman Açık</option>
+                <option value="off">Kapalı</option>
+              </select>
+            </div>
+            <div id="settings-status" class="shop-message"></div>
+            <button type="button" id="btn-reset-progress" class="arcade-btn danger-btn">
+              TÜM İLERLEMEYİ SIFIRLA
+            </button>
+          </div>
+        </div>
+
+        <!-- Duraklatma Modalı -->
+        <div id="pause-modal" class="overlay-screen hidden">
+          <div class="modal-card" style="max-width: 440px; align-items: center;">
+            <div class="modal-title">OYUN DURAKLATILDI</div>
+            <div class="menu-buttons">
+              <button type="button" id="btn-resume" class="arcade-btn primary">DEVAM ET</button>
+              <button type="button" id="btn-restart-pause" class="arcade-btn">YENİDEN BAŞLAT</button>
+              <button type="button" id="btn-menu-pause" class="arcade-btn">ANA MENÜ</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Oyun Bitti (Game Over) Modalı -->
+        <div id="gameover-screen" class="overlay-screen hidden">
+          <div class="modal-card" style="max-width: 540px; align-items: center;">
+            <div class="modal-title" style="font-size: 18px; color: #ff5252;">TIRMANIŞ SONA ERDİ!</div>
+            <div id="go-new-record" class="version-pill hidden">🏆 YENİ SKOR REKORU!</div>
+            <div class="stats-row">
+              <div class="stat-badge">SKOR: <strong id="go-score">0</strong></div>
+              <div class="stat-badge">İRTİFA: <strong id="go-height">0m</strong></div>
+              <div class="stat-badge">ALTIN: <strong id="go-coins">+0</strong></div>
+              <div class="stat-badge">MAKS KOMBO: <strong id="go-combo">0x</strong></div>
+              <div class="stat-badge">EN İYİ: <strong id="go-best-score">0</strong></div>
+            </div>
+            <div class="menu-buttons">
+              <button type="button" id="btn-retry" class="arcade-btn primary">TEKRAR OYNA (R)</button>
+              <button type="button" id="btn-go-shop" class="arcade-btn accent">MAĞAZA</button>
+              <button type="button" id="btn-go-menu" class="arcade-btn">ANA MENÜ</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="js/config.js"></script>
+  <script src="js/cosmetics.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/icons.js"></script>
+  <script src="js/particles.js"></script>
+  <script src="js/shop.js"></script>
+  <script src="js/collectibles.js"></script>
+  <script src="js/platforms.js"></script>
+  <script src="js/enemies.js"></script>
+  <script src="js/player.js"></script>
+  <script src="js/world.js"></script>
+  <script src="js/game.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
