@@ -1,7 +1,7 @@
 # Pixel Climb v2.0 — Vibe Coding Edition
 
 Harici hiçbir görsel (`.png`, `.jpg`) veya ses (`.mp3`, `.wav`) dosyası kullanılmadan, %100 **HTML5 2D Canvas**, **Web Audio API** ve modüler **Vanilla JavaScript** ile geliştirilmiş dikey arcade parkur oyunu.
-
+> 🎮 **Canlı Oyna:** [Pixel Climb](https://gorkemhc.github.io/pixel-climb/)>
 ## v2.0 İle Eklenen Grafiksel ve Mekaniksel Geliştirmeler
 
 ### 1. Grafiksel Geliştirmeler ("Game Feel" & Görsel Cilalama)
